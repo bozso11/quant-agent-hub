@@ -1,0 +1,15 @@
+# Copies skills/shared-* into every repo listed in repos.txt.
+# Needs one CI/CD variable: SYNC_TOKEN (see README, Tier 2).
+sync-skills:
+  image:
+    name: alpine/git:latest
+    entrypoint: [""]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"            # manual run from the GitLab UI
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - skills/**/*
+        - repos.txt
+        - scripts/sync.sh
+  script:
+    - sh scripts/sync.sh

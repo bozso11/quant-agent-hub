@@ -1,0 +1,6 @@
+# Repos that receive the shared skills.
+# One GitLab project path per line (the part of the URL after the host).
+# To add your repo: add a line, open a merge request. That is all.
+#
+# Example:
+# quant/alpha-research
