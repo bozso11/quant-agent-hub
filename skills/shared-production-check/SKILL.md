@@ -20,22 +20,36 @@ at it and reruns it an hour or two later. So the code must:
 Out of scope: high availability, redundancy, failover, automatic retries,
 monitoring infrastructure, performance tuning. Do not report these as gaps.
 
-## Pick the scope
+## Pick scope and depth
+
+Two independent choices. Take them from the request; if unclear, ask once.
+
+**Scope – how much code**
 
 | Scope | Use when | What to read |
 |---|---|---|
-| **Full** | First hand-over of a job | The entry point and everything it calls |
-| **Partial** | The user names files or a module | Only those, plus what they call |
-| **Change** | The job is already in production | The diff, plus code it touches |
+| **Full** | First hand-over, or no earlier review | The entry point and everything it calls |
+| **Changes** | The job was reviewed before | The diff since the last review, plus code it touches |
 
-Take the scope from the request. If it is unclear, ask once.
+For **Changes**, ask for the commit, tag or date of the last review if it is
+not given.
+
+**Depth – how thorough**
+
+| Depth | What to do |
+|---|---|
+| **Quick pass** | Read only. Check items 2 to 5, the ones that cause wrong or missing output, and note anything else that stands out. |
+| **Full audit** | Check all eleven items. Run the tests, and the job on sample data if possible. |
+
+State the scope and depth used at the top of the report.
 
 ## What to check
 
 1. **Runs unattended** – One command starts it. No notebook, no manual step,
    no prompt. The run date is an argument, not edited in the code.
-2. **Configuration** – No hard-coded paths, dates or environment names. No
-   credentials in code.
+2. **Nothing hard-coded** – No paths, file names, dates, server, database or
+   user names, or environment names in the code; they come from arguments or
+   a config file. No credentials in code at all.
 3. **Inputs are validated** – Before computing: inputs exist, are for the
    right date, are not empty, have the expected columns and plausible values.
    Otherwise the job stops.
@@ -57,8 +71,15 @@ Take the scope from the request. If it is unclear, ask once.
 11. **Handover note** – A short README: what it does, how to run it, how to
     rerun a past date, inputs, outputs, who to contact.
 
-In **Change** scope, apply only the items the change affects, and check that
+In **Changes** scope, apply only the items the change affects, and check that
 the change does not weaken one that was already met.
+
+## Not checked, but always say it
+
+Someone must find out when the job fails or does not run. How (scheduler
+alert, email, chat message) depends on the platform, so this skill does not
+check it. End every report with a reminder to confirm with whoever runs the
+platform that failure and missed-run alerts are set up and reach a person.
 
 ## How to report
 
@@ -70,8 +91,10 @@ A table, most serious first:
 - Status: **Gap – blocking** (can cause wrong, partial or silently missing
   output), **Gap**, **OK** or **n/a**.
 - Where: `file:line`. Effort: S, M or L.
-- End with one line: **Ready**, **Ready once blocking gaps are closed**, or
-  **Not ready**.
+- Then one line: **Ready**, **Ready once blocking gaps are closed**, or
+  **Not ready**. After a quick pass, add that a full audit is still needed
+  before hand-over.
+- Last, the alerting reminder above.
 - Report only what you saw in the code. Do not invent gaps.
 
 ## Offering to fix
