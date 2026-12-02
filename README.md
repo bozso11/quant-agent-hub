@@ -1,18 +1,19 @@
 # quant-agent-hub
 
-One place for the instructions GitHub Copilot uses across all team repos.
+This a central place for the instructions GitHub Copilot uses across all repos in the team, if repo owner decides so.
 
 Built for GitHub Copilot (VS Code agent mode and Copilot CLI). It works the
 same whichever model you select in Copilot (Claude, GPT, Gemini or other),
 because Copilot loads the files, not the model.
 
-## The idea in one minute
+## The core idea 
 
-- A **skill** is a short markdown file (`SKILL.md`) that tells the agent how
-  we do one thing, such as reviewing code. The agent opens it when relevant.
-- **Shared skills live here**, once. A CI job copies them into every repo
-  listed in [`repos.txt`](repos.txt).
-- **Repo-specific instructions stay in their own repo.**
+The core idea is 
+- to have a **central place for shared skills** which are useful across different people and different repositories. E.g. shared coding standards, information about computing environment (RiskLab, Nexus package place, etc.) so Copilot doesn't re-learn that all the time, etc.
+- anyone from the team can and encouraged(!) to **update and improve these skills and add new ones**. 
+- **updated skills are distributed automatically** into the repos listed in them into every repo
+  listed in [`repos.txt`](repos.txt). One can opt-in or out any time by adding or removing lines from this file.
+
 - Rule of thumb: true for more than one repo → here. Otherwise → your repo.
 
 ```
@@ -30,16 +31,16 @@ quant-agent-hub (this repo)               your repo
 
 | Skill | What it does |
 |---|---|
-| `shared-code-review` | Reviews a change against KISS, DRY, YAGNI and a few other principles. |
-| `shared-production-check` | Gap analysis of a daily or weekly job against the production standard, as a quick pass or full audit; offers to fix the gaps. |
-| `shared-compute-env` | Facts about where code runs and where data lives (template, to be filled in). |
+| `shared-code-review` | Ensures code quality with respect common software develepment principles: Reviews code changes against KISS, DRY, YAGNI and a few other principles. |
+| `shared-production-check` | Gap analysis of code changes against the production-level code standards, as a quick pass or full audit; offers to fix the gaps. For code intended for production runs.|
+| `shared-compute-env` | Facts about where code runs and where data lives (Nexus repository, quarantine periods, RiskLab information, etc. (template, to be filled in). |
 
 ---
 
-## Tier 1 – Using the skills (everyone)
+## Using the skills
 
 1. Nothing to install. If your repo is in `repos.txt`, the skills are already
-   in `.github/skills/`.
+   in `.github/skills/`. Otherwise, please copy them over manually.
 2. In Copilot Chat (agent mode), ask in plain words: *"review this change"*,
    *"is this job production ready?"*. You can also call a skill directly by
    typing `/` and its name, for example `/shared-code-review`.
@@ -47,7 +48,7 @@ quant-agent-hub (this repo)               your repo
    them. To change a shared skill, open a merge request here.
 4. `.github/skills/.shared-version` shows which hub version your repo has.
 
-## Tier 2 – Repo owners and hub maintainers
+## Repo owners, skill authors, hub maintainers
 
 ### Add your repo
 
