@@ -1,5 +1,5 @@
 # Copies skills/shared-* into every repo listed in repos.txt.
-# Needs one CI/CD variable: SYNC_TOKEN (see README, Tier 2).
+# Needs one CI/CD variable: SYNC_TOKEN (see README, One-time setup).
 sync-skills:
   image:
     name: alpine/git:latest
