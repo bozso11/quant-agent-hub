@@ -1,18 +1,18 @@
 # quant-agent-hub
 
-This a central place for the instructions GitHub Copilot uses across all repos in the team, if repo owner decides so.
+This is a central place for the instructions GitHub Copilot uses across all repos in the team, if the repo owner decides so.
 
 Built for GitHub Copilot (VS Code agent mode and Copilot CLI). It works the
 same whichever model you select in Copilot (Claude, GPT, Gemini or other),
 because Copilot loads the files, not the model.
 
-## The core idea 
+## The core idea
 
-The core idea is 
+The core idea is:
 - to have a **central place for shared skills** which are useful across different people and different repositories. E.g. shared coding standards, information about computing environment (RiskLab, Nexus package place, etc.) so Copilot doesn't re-learn that all the time, etc.
-- anyone from the team can and encouraged(!) to **update and improve these skills and add new ones**. 
-- **updated skills are distributed automatically** into the repos listed in them into every repo
-  listed in [`repos.txt`](repos.txt). One can opt-in or out any time by adding or removing lines from this file.
+- anyone in the team can, and is encouraged(!) to, **update and improve these skills and add new ones**.
+- **updated skills are distributed automatically** into every repo listed in
+  [`repos.txt`](repos.txt). Repos opt in or out at any time by adding or removing lines from this file.
 
 - Rule of thumb: true for more than one repo → here. Otherwise → your repo.
 
@@ -32,8 +32,8 @@ quant-agent-hub (this repo)               your repo
 | Skill | What it does |
 |---|---|
 | `shared-coding-standards` | Rules Copilot follows when it writes, changes or reviews code: how to work (small changes, no invented APIs, verify before claiming it works) and the standards (KISS, DRY, YAGNI, fail loudly, tested and a few more). |
-| `shared-production-check` | Gap analysis of code changes against the production-level code standards, as a quick pass or full audit; offers to fix the gaps. For code intended for production runs.|
-| `shared-compute-env` | Facts about where code runs and where data lives (Nexus repository, quarantine periods, RiskLab information, etc. (template, to be filled in). |
+| `shared-production-check` | Gap analysis of code changes against the production-level code standards, as a quick pass or full audit; offers to fix the gaps. For code intended for production runs. |
+| `shared-compute-env` | Facts about where code runs and where data lives (Nexus repository, quarantine periods, RiskLab information, etc.; template, to be filled in). |
 
 ---
 
