@@ -20,6 +20,7 @@ quant-agent-hub (this repo)            your repo
   skills/shared-qa/            ──▶     .github/skills/shared-qa/
   skills/shared-code-review/   ──▶     .github/skills/shared-code-review/
   skills/shared-compute-env/   ──▶     .github/skills/shared-compute-env/
+  skills/shared-production-check/ ─▶   .github/skills/shared-production-check/
                                        .github/skills/.shared-version
                                        .github/skills/<your own skills>/
                                        .github/copilot-instructions.md
@@ -32,6 +33,7 @@ quant-agent-hub (this repo)            your repo
 |---|---|
 | `shared-code-review` | Reviews a change against KISS, DRY, YAGNI and a few other principles. |
 | `shared-qa` | Checklist to run before calling code or results finished. |
+| `shared-production-check` | Gap analysis of a scheduled job against the production standard; offers to fix (draft). |
 | `shared-compute-env` | Facts about where code runs and where data lives (template, to be filled in). |
 
 ---
