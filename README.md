@@ -16,15 +16,14 @@ because Copilot loads the files, not the model.
 - Rule of thumb: true for more than one repo → here. Otherwise → your repo.
 
 ```
-quant-agent-hub (this repo)            your repo
-  skills/shared-qa/            ──▶     .github/skills/shared-qa/
-  skills/shared-code-review/   ──▶     .github/skills/shared-code-review/
-  skills/shared-compute-env/   ──▶     .github/skills/shared-compute-env/
-  skills/shared-production-check/ ─▶   .github/skills/shared-production-check/
-                                       .github/skills/.shared-version
-                                       .github/skills/<your own skills>/
-                                       .github/copilot-instructions.md
-                                         (your repo's own notes)
+quant-agent-hub (this repo)               your repo
+  skills/shared-code-review/      ──▶     .github/skills/shared-code-review/
+  skills/shared-production-check/ ──▶     .github/skills/shared-production-check/
+  skills/shared-compute-env/      ──▶     .github/skills/shared-compute-env/
+                                          .github/skills/.shared-version
+                                          .github/skills/<your own skills>/
+                                          .github/copilot-instructions.md
+                                            (your repo's own notes)
 ```
 
 ## Skills available
@@ -32,8 +31,7 @@ quant-agent-hub (this repo)            your repo
 | Skill | What it does |
 |---|---|
 | `shared-code-review` | Reviews a change against KISS, DRY, YAGNI and a few other principles. |
-| `shared-qa` | Checklist to run before calling code or results finished. |
-| `shared-production-check` | Gap analysis of a scheduled job against the production standard; offers to fix (draft). |
+| `shared-production-check` | Gap analysis of a daily or weekly job against the production standard, as a quick pass or full audit; offers to fix the gaps. |
 | `shared-compute-env` | Facts about where code runs and where data lives (template, to be filled in). |
 
 ---
@@ -43,7 +41,7 @@ quant-agent-hub (this repo)            your repo
 1. Nothing to install. If your repo is in `repos.txt`, the skills are already
    in `.github/skills/`.
 2. In Copilot Chat (agent mode), ask in plain words: *"review this change"*,
-   *"QA this before I share it"*. You can also call a skill directly by
+   *"is this job production ready?"*. You can also call a skill directly by
    typing `/` and its name, for example `/shared-code-review`.
 3. **Do not edit `shared-*` folders in your repo** – the next sync overwrites
    them. To change a shared skill, open a merge request here.
@@ -61,9 +59,9 @@ quant-agent-hub (this repo)            your repo
    Copilot always knows the skills exist:
 
    ```markdown
-   Shared team skills are in `.github/skills/shared-*`. Use `shared-qa`
-   before reporting work as done and `shared-compute-env` before running
-   heavy jobs or touching shared data.
+   Shared team skills are in `.github/skills/shared-*`. Use
+   `shared-production-check` before handing a job over to run on a schedule
+   and `shared-compute-env` before running heavy jobs or touching shared data.
    ```
 
 ### Change or add a shared skill
