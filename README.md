@@ -18,7 +18,7 @@ The core idea is
 
 ```
 quant-agent-hub (this repo)               your repo
-  skills/shared-code-review/      ──▶     .github/skills/shared-code-review/
+  skills/shared-coding-standards/ ──▶     .github/skills/shared-coding-standards/
   skills/shared-production-check/ ──▶     .github/skills/shared-production-check/
   skills/shared-compute-env/      ──▶     .github/skills/shared-compute-env/
                                           .github/skills/.shared-version
@@ -31,7 +31,7 @@ quant-agent-hub (this repo)               your repo
 
 | Skill | What it does |
 |---|---|
-| `shared-code-review` | Ensures code quality with respect common software develepment principles: Reviews code changes against KISS, DRY, YAGNI and a few other principles. |
+| `shared-coding-standards` | Rules Copilot follows when it writes, changes or reviews code: how to work (small changes, no invented APIs, verify before claiming it works) and the standards (KISS, DRY, YAGNI, fail loudly, tested and a few more). |
 | `shared-production-check` | Gap analysis of code changes against the production-level code standards, as a quick pass or full audit; offers to fix the gaps. For code intended for production runs.|
 | `shared-compute-env` | Facts about where code runs and where data lives (Nexus repository, quarantine periods, RiskLab information, etc. (template, to be filled in). |
 
@@ -43,7 +43,7 @@ quant-agent-hub (this repo)               your repo
    in `.github/skills/`. Otherwise, please copy them over manually.
 2. In Copilot Chat (agent mode), ask in plain words: *"review this change"*,
    *"is this job production ready?"*. You can also call a skill directly by
-   typing `/` and its name, for example `/shared-code-review`.
+   typing `/` and its name, for example `/shared-coding-standards`.
 3. **Do not edit `shared-*` folders in your repo** – the next sync overwrites
    them. To change a shared skill, open a merge request here.
 4. `.github/skills/.shared-version` shows which hub version your repo has.
@@ -60,7 +60,8 @@ quant-agent-hub (this repo)               your repo
    Copilot always knows the skills exist:
 
    ```markdown
-   Shared team skills are in `.github/skills/shared-*`. Use
+   Shared team skills are in `.github/skills/shared-*`. Follow
+   `shared-coding-standards` when writing or reviewing code. Use
    `shared-production-check` before handing a job over to run on a schedule
    and `shared-compute-env` before running heavy jobs or touching shared data.
    ```
