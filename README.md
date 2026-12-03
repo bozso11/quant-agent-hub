@@ -91,5 +91,11 @@ quant-agent-hub (this repo)               your repo
 1. Create a group access token with role **Developer** and scope
    **write_repository**, covering all repos in `repos.txt`.
 2. Store it in this repo under *Settings → CI/CD → Variables* as `SYNC_TOKEN`
-   (masked and protected).
+   (masked and protected). Never commit the token to any file.
+
+   *Testing with a single repo:* if you can't create a group token (that
+   needs the Owner role on the group), you can use a project access token
+   created in the one target repo instead, with the same role and scope, and
+   still store it in this repo as `SYNC_TOKEN`. It only reaches that one repo,
+   so switch to a group token before adding more repos to `repos.txt`.
 3. Fill in `skills/shared-compute-env/SKILL.md`.
